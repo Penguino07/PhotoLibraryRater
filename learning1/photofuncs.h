@@ -2,8 +2,8 @@
 #include <vector>
 #include <string>
 struct photo {
-	std::string device, filename, date = "";
-	int iso = 0, fstop = 0;
+	std::string filename;
+	int rating = 0;
 };
-photo addphoto(std::string dev, std::string file, std::string dat, int iso, int fstop);
+photo addphoto(std::string file,  int rating);
 extern std::vector<photo> library;

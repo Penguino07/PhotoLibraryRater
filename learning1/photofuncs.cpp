@@ -4,12 +4,9 @@
 
 std::vector<photo> library;
 
-photo addphoto(std::string dev, std::string file, std::string dat, int iso, int fstop) {
+photo addphoto(std::string file,int rating) {
 		photo one;
-		one.device = dev;
 		one.filename = file;
-		one.date = dat;
-		one.iso = iso;
-		one.fstop = fstop;
+		one.rating = rating;
 		return one;
 }

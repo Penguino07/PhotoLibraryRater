@@ -1,13 +1,13 @@
 #include <iostream> 
 #include <vector> //store of photos
-#include <fstream> //reponsible for reading and writing
 #include <filesystem> //directories
 #include "photofuncs.h"
 #include <string>
 #define NOMINMAX
 #include <windows.h>
 #include <shellapi.h>
-
+#include <chrono>
+#include <thread>
 namespace fs = std::filesystem;
 
 int main() {
@@ -43,8 +43,36 @@ int main() {
 					for (auto entry : fs::directory_iterator(a)) {
 						if (entry.path().extension() == ".jpg") {
 							std::cout << entry << " <-" << "\n";
+							ShellExecuteA(NULL, "open", entry.path().string().c_str(), NULL, NULL, SW_SHOWNORMAL);
+							while (true) {
+								int star = 0;
+								std::cout << "Rate this image 1-5: ";
+								std::cin >> star;
+								std::cin.clear();
+								std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+								if (star > 5) {
+									std::cout << "number lesser than or equal to 5.\n>";
+
+								}
+								else if (star < 1) {
+									std::cout << "number greater than or equal to 1.\n>";
+								}
+								else if(typeid(star) != typeid(int)){
+									std::cout << "Must be an int\n>";
+								}
+								else {
+									library.push_back(addphoto(entry.path().string().c_str(), star));
+									ShellExecuteA(NULL, "open", "taskkill.exe", "/F /IM Photos.exe", NULL, HIDE_WINDOW);
+									std::this_thread::sleep_for(std::chrono::seconds(1));
+									break;
+								}
+							}
+							
 						}
 						
+					}
+					for (photo i : library) {
+						std::cout << i.filename << " ; " << i.rating << "\n";
 					}
 					break;
 				}
